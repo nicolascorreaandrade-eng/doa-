@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doa+ • Doações</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 id="logo">Doa+</h1>
+    <div id="area-perfil"></div>
+  </header>
+
+  <main>
+    <!-- INÍCIO -->
+    <section id="tela-inicio">
+      <div class="busca-box">
+        <input id="busca" type="search" placeholder="Pesquisar doações..." autocomplete="off">
+        <ul id="sugestoes" hidden></ul>
+      </div>
+      <select id="filtro-categoria"></select>
+      <button id="btn-nova" class="btn" hidden>+ Publicar doação</button>
+      <p id="aviso-login" class="aviso">Entre ou cadastre-se para ver as doações do seu estado.</p>
+      <div id="lista" class="grade"></div>
+    </section>
+
+    <!-- PERFIL -->
+    <section id="tela-perfil" hidden>
+      <h2 id="p-nome"></h2>
+      <p id="p-numero"></p>
+      <button id="btn-minhas" class="btn">Minhas doações publicadas</button>
+      <button id="btn-sair" class="btn sec">Sair</button>
+      <div id="lista-minhas" class="grade"></div>
+    </section>
+
+    <!-- CADASTRO -->
+    <section id="tela-cadastro" hidden>
+      <h2>Cadastro</h2>
+      <form id="form-cadastro">
+        <input name="nome" placeholder="Nome" required>
+        <input name="email" type="email" placeholder="E-mail" required>
+        <input name="senha" type="password" placeholder="Senha (mín. 6)" minlength="6" required>
+        <input name="numero" type="tel" placeholder="Número (com DDD)" required>
+        <select name="estado" required></select>
+        <button class="btn">Cadastrar</button>
+        <p class="erro"></p>
+      </form>
+    </section>
+
+    <!-- LOGIN -->
+    <section id="tela-login" hidden>
+      <h2>Login</h2>
+      <form id="form-login">
+        <input name="email" type="email" placeholder="E-mail" required>
+        <input name="senha" type="password" placeholder="Senha" required>
+        <button class="btn">Entrar</button>
+        <p class="erro"></p>
+      </form>
+    </section>
+
+    <!-- NOVA DOAÇÃO -->
+    <section id="tela-nova" hidden>
+      <h2>Publicar doação</h2>
+      <form id="form-nova">
+        <input name="nome" placeholder="Nome do item" required>
+        <textarea name="descricao" placeholder="Descrição" rows="3"></textarea>
+        <select name="categoria" required></select>
+        <input name="endereco" placeholder="Endereço para retirada" required>
+        <label class="arquivo">Foto <input name="foto" type="file" accept="image/*"></label>
+        <button class="btn">Publicar</button>
+        <p class="erro"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
